@@ -1,0 +1,47 @@
+package com.jjk.yuji;
+
+import net.minecraft.nbt.CompoundTag;
+
+public class PlayerData {
+    public boolean active, combat, soul, heianPending;
+    public float energy = 100f;
+    public int character; // 0 none, 1 Yuji, 2 Sukuna
+    public int mastery, level, xp, fingers, comboStep, cp, sp, kills, kills2, bf, bearer, ruinsFound, claimed;
+    public int[] ranks = new int[6];
+    public long[] cd = new long[10];
+    public long dfTime = -1000, lastClick = -1000, sukunaUntil = 0, sukunaCd = 0, lastRescue = -100000;
+    public String retDim = "minecraft:overworld";
+    public double retX, retY, retZ;
+
+    public CompoundTag save() {
+        CompoundTag t = new CompoundTag();
+        t.putBoolean("active", active);
+        t.putBoolean("soul", soul);
+        t.putBoolean("heian", heianPending);
+        t.putFloat("energy", energy);
+        t.putInt("char", character); t.putInt("mastery", mastery); t.putInt("level", level); t.putInt("xp", xp);
+        t.putInt("fingers", fingers); t.putInt("cp", cp); t.putInt("sp", sp);
+        t.putInt("kills", kills); t.putInt("kills2", kills2); t.putInt("bf", bf);
+        t.putInt("bearer", bearer); t.putInt("ruins", ruinsFound); t.putInt("claimed", claimed);
+        t.putIntArray("ranks", ranks);
+        t.putString("retDim", retDim);
+        t.putDouble("rx", retX); t.putDouble("ry", retY); t.putDouble("rz", retZ);
+        return t;
+    }
+
+    public void load(CompoundTag t) {
+        if (t == null || t.isEmpty()) return;
+        active = t.getBoolean("active");
+        soul = t.getBoolean("soul");
+        heianPending = t.getBoolean("heian");
+        if (t.contains("energy")) energy = t.getFloat("energy");
+        character = t.getInt("char"); mastery = t.getInt("mastery"); level = t.getInt("level"); xp = t.getInt("xp");
+        fingers = t.getInt("fingers"); cp = t.getInt("cp"); sp = t.getInt("sp");
+        kills = t.getInt("kills"); kills2 = t.getInt("kills2"); bf = t.getInt("bf");
+        bearer = t.getInt("bearer"); ruinsFound = t.getInt("ruins"); claimed = t.getInt("claimed");
+        int[] r = t.getIntArray("ranks");
+        for (int i = 0; i < ranks.length && i < r.length; i++) ranks[i] = r[i];
+        if (t.contains("retDim")) retDim = t.getString("retDim");
+        retX = t.getDouble("rx"); retY = t.getDouble("ry"); retZ = t.getDouble("rz");
+    }
+}
