@@ -1,0 +1,23 @@
+{
+ "display": {
+  "icon": {
+   "item": "minecraft:writable_book"
+  },
+  "title": {
+   "text": "Binding Vow"
+  },
+  "description": {
+   "text": "Make a Binding Vow with Sukuna"
+  },
+  "frame": "challenge",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "parent": "jjk:root",
+ "criteria": {
+  "done": {
+   "trigger": "minecraft:impossible"
+  }
+ }
+}
