@@ -1,0 +1,23 @@
+{
+ "display": {
+  "icon": {
+   "item": "jjk:sukuna_finger"
+  },
+  "title": {
+   "text": "Jujutsu Kaisen"
+  },
+  "description": {
+   "text": "Curses, fingers and a King."
+  },
+  "background": "minecraft:textures/block/black_concrete.png",
+  "frame": "task",
+  "show_toast": false,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "done": {
+   "trigger": "minecraft:impossible"
+  }
+ }
+}
