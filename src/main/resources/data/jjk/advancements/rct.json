@@ -1,0 +1,23 @@
+{
+ "display": {
+  "icon": {
+   "item": "minecraft:golden_apple"
+  },
+  "title": {
+   "text": "Reverse Cursed Technique"
+  },
+  "description": {
+   "text": "Learn RCT from Gojo"
+  },
+  "frame": "goal",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "parent": "jjk:root",
+ "criteria": {
+  "done": {
+   "trigger": "minecraft:impossible"
+  }
+ }
+}

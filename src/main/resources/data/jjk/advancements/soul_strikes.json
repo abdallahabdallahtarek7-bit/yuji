@@ -1,0 +1,23 @@
+{
+ "display": {
+  "icon": {
+   "item": "minecraft:soul_lantern"
+  },
+  "title": {
+   "text": "Soul Strikes"
+  },
+  "description": {
+   "text": "Awaken Soul Strikes (Binding Vow, Lv.40)"
+  },
+  "frame": "challenge",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "parent": "jjk:root",
+ "criteria": {
+  "done": {
+   "trigger": "minecraft:impossible"
+  }
+ }
+}
